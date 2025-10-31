@@ -1,0 +1,106 @@
+openapi: 3.0.3
+info:
+  title: Booking API
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: ok }
+  /ready:
+    get:
+      summary: Readiness check
+      responses:
+        '200':
+          description: Ready
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: ready }
+  /bookings:
+    get:
+      summary: List all bookings
+      responses:
+        '200':
+          description: List of bookings
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total: { type: integer, example: 1 }
+                  remaining_tickets: { type: integer, example: 48 }
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/UserData'
+    post:
+      summary: Create a booking
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBooking'
+      responses:
+        '200':
+          description: Booking created
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message: { type: string, example: Booking successful }
+                  first_name: { type: string, example: Adi }
+                  last_name: { type: string, example: Cahtarevic }
+                  tickets: { type: integer, example: 2 }
+                  pdf_path: { type: string, example: tickets/Adi_Cahtarevic_ticket.pdf }
+                  remaining_tickets: { type: integer, example: 48 }
+        '400':
+          description: Invalid input
+  /bookings/{email}:
+    get:
+      summary: Find booking by email
+      parameters:
+        - in: path
+          name: email
+          required: true
+          schema: { type: string, format: email }
+      responses:
+        '200':
+          description: Booking found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserData'
+        '404':
+          description: Not found
+components:
+  schemas:
+    CreateBooking:
+      type: object
+      required: [first_name, last_name, email, tickets]
+      properties:
+        first_name: { type: string }
+        last_name: { type: string }
+        email: { type: string, format: email }
+        tickets: { type: integer, minimum: 1 }
+    UserData:
+      type: object
+      properties:
+        firstName: { type: string }
+        lastName: { type: string }
+        email: { type: string, format: email }
+        numberOfTickets: { type: integer }

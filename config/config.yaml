@@ -1,0 +1,22 @@
+server:
+  port: ":8080"
+
+database:
+  path: "booking.db"
+
+email:
+  mode: "mock"
+  host: "smtp.gmail.com"
+  port: 587
+  username: ""
+  password: ""
+  from: ""
+
+conference:
+  name: "Innovators Meetup 2025"
+  totalTickets: 50
+  remainingTickets: 50
+
+  cors:
+    allowed_origins: "http://localhost:3000,http://localhost:8081"
+

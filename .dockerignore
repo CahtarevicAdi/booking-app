@@ -1,0 +1,12 @@
+.idea
+.git
+.gitignore
+tickets/*
+*.db
+*.sqlite
+*.sqlite3
+*.log
+bin/
+dist/
+vendor/
+.env
